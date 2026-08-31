@@ -3,7 +3,7 @@ import { FernDemoApiClient } from "./Client.js";
 
 // 1. OAuth client credentials — the SDK fetches + refreshes the token itself.
 new FernDemoApiClient({
-    oAuthClientCredentials: { clientId: "id", clientSecret: "secret" },
+    oAuth2: { clientId: "id", clientSecret: "secret" },
 });
 
 // 2. A token obtained elsewhere (e.g. an authorization-code flow).

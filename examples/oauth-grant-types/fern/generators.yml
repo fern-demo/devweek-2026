@@ -3,7 +3,7 @@ api:
     - openapi: ./openapi.yml
 
 auth-schemes:
-  OAuthClientCredentials:
+  OAuth2:
     scheme: oauth
     type: client-credentials
     client-id-env: DEMO_CLIENT_ID
@@ -46,7 +46,7 @@ groups:
       - name: fernapi/fern-typescript-sdk
         version: 3.88.3
         api:
-          auth: OAuthClientCredentials
+          auth: OAuth2
         output:
           location: local-file-system
           path: ../sdks/typescript-oauth
@@ -59,9 +59,21 @@ groups:
         api:
           auth:
             any:
-              - OAuthClientCredentials
+              - OAuth2
               - BearerToken
               - CustomHeader
         output:
           location: local-file-system
           path: ../sdks/typescript-multi
+
+  # Per-endpoint auth: each operation's own `security` decides which schemes apply.
+  ts-sdk-endpoint-security:
+    generators:
+      - name: fernapi/fern-typescript-sdk
+        version: 3.88.3
+        api:
+          auth:
+            endpoint-security: {}
+        output:
+          location: local-file-system
+          path: ../sdks/typescript-endpoint-security

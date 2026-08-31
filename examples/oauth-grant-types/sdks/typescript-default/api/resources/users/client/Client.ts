@@ -75,4 +75,58 @@ export class UsersClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/users/me");
     }
+
+    /**
+     * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.FernDemoApiError}
+     * @throws {@link errors.FernDemoApiTimeoutError}
+     *
+     * @example
+     *     await client.users.getSession()
+     */
+    public getSession(requestOptions?: UsersClient.RequestOptions): core.HttpResponsePromise<FernDemoApi.User> {
+        return core.HttpResponsePromise.fromPromise(this.__getSession(requestOptions));
+    }
+
+    private async __getSession(
+        requestOptions?: UsersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FernDemoApi.User>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-Api-Session": requestOptions?.apiSession ?? this._options?.apiSession }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FernDemoApiEnvironment.Default,
+                "session",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as FernDemoApi.User, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.FernDemoApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/session");
+    }
 }

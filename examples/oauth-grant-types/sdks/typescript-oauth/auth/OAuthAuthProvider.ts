@@ -159,7 +159,7 @@ export class OAuthTokenOverrideAuthProvider implements core.AuthProvider {
 }
 
 export namespace OAuthAuthProvider {
-    export const AUTH_SCHEME = "OAuthClientCredentials" as const;
+    export const AUTH_SCHEME = "OAuth2" as const;
     export const AUTH_CONFIG_ERROR_MESSAGE: string =
         `Insufficient options to create OAuthAuthProvider. Please provide either '${CLIENT_ID_PARAM}' or '${ENV_CLIENT_ID}' env var and '${CLIENT_SECRET_PARAM}' or '${ENV_CLIENT_SECRET}' env var, or ${TOKEN_PARAM}.` as const;
     export type ClientCredentials = {

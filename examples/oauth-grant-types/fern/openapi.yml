@@ -68,6 +68,54 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+  # Per-endpoint auth: machine-to-machine only.
+  /jobs:
+    post:
+      operationId: startJob
+      summary: Start a background job
+      security:
+        - OAuth2:
+            - read:users
+      tags:
+        - Jobs
+      responses:
+        "200":
+          description: Job started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  # Per-endpoint auth: the custom header only.
+  /session:
+    get:
+      operationId: getSession
+      summary: Get the current session
+      security:
+        - CustomHeader: []
+      tags:
+        - Users
+      responses:
+        "200":
+          description: The current session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  # Per-endpoint auth: none.
+  /health:
+    get:
+      operationId: getHealth
+      summary: Health check
+      security: []
+      tags:
+        - Health
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
 components:
   securitySchemes:
     BearerToken:

@@ -5,7 +5,7 @@ import type { BaseClientOptions } from "../BaseClient.js";
 import * as core from "../core/index.js";
 import * as errors from "../errors/index.js";
 
-const WRAPPER_PROPERTY = "oAuthClientCredentials" as const;
+const WRAPPER_PROPERTY = "oAuth2" as const;
 const CLIENT_ID_PARAM = "clientId" as const;
 const CLIENT_SECRET_PARAM = "clientSecret" as const;
 const TOKEN_PARAM = "token" as const;
@@ -160,7 +160,7 @@ export class OAuthTokenOverrideAuthProvider implements core.AuthProvider {
 }
 
 export namespace OAuthAuthProvider {
-    export const AUTH_SCHEME = "OAuthClientCredentials" as const;
+    export const AUTH_SCHEME = "OAuth2" as const;
     export const AUTH_CONFIG_ERROR_MESSAGE: string =
         `Insufficient options to create OAuthAuthProvider. Please provide either '${CLIENT_ID_PARAM}' or '${ENV_CLIENT_ID}' env var and '${CLIENT_SECRET_PARAM}' or '${ENV_CLIENT_SECRET}' env var, or ${TOKEN_PARAM}.` as const;
     export type ClientCredentials = {
