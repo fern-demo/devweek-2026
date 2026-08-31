@@ -1,0 +1,107 @@
+openapi: 3.0.3
+info:
+  title: Authorization Service Demo API
+  version: 1.0.0
+  description: |
+    Minimal spec whose OAuth2 security scheme declares both the
+    clientCredentials and authorizationCode grant flows, plus a token
+    endpoint that also accepts the refresh_token grant.
+servers:
+  - url: https://api.example.com
+security:
+  - OAuth2:
+      - read:users
+paths:
+  /oauth/token:
+    post:
+      operationId: getToken
+      summary: Issue an access token
+      security: []
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - grant_type
+              properties:
+                grant_type:
+                  type: string
+                  enum:
+                    - client_credentials
+                    - authorization_code
+                    - refresh_token
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+                code:
+                  type: string
+                redirect_uri:
+                  type: string
+                refresh_token:
+                  type: string
+                scope:
+                  type: string
+      responses:
+        "200":
+          description: Token issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+  /users/me:
+    get:
+      operationId: getCurrentUser
+      summary: Get the authenticated user
+      tags:
+        - Users
+      responses:
+        "200":
+          description: The authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://api.example.com/oauth/token
+          refreshUrl: https://api.example.com/oauth/token
+          scopes:
+            "read:users": Read users
+        authorizationCode:
+          authorizationUrl: https://api.example.com/oauth/authorize
+          tokenUrl: https://api.example.com/oauth/token
+          refreshUrl: https://api.example.com/oauth/token
+          scopes:
+            "read:users": Read users
+  schemas:
+    TokenResponse:
+      type: object
+      required:
+        - access_token
+        - expires_in
+      properties:
+        access_token:
+          type: string
+        expires_in:
+          type: integer
+        refresh_token:
+          type: string
+    User:
+      type: object
+      required:
+        - id
+        - email
+      properties:
+        id:
+          type: string
+        email:
+          type: string
