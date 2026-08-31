@@ -19,6 +19,17 @@ auth-schemes:
         expires-in: $response.expires_in
         refresh-token: $response.refresh_token
 
+  BearerToken:
+    scheme: bearer
+    token:
+      name: token
+      env: DEMO_TOKEN
+
+  CustomHeader:
+    header: X-Api-Session
+    name: apiSession
+    env: DEMO_API_SESSION
+
 groups:
   # No OAuth config: the spec's oauth2 scheme becomes bearer auth in the SDK.
   ts-sdk-default:
@@ -39,3 +50,18 @@ groups:
         output:
           location: local-file-system
           path: ../sdks/typescript-oauth
+
+  # All three options in one SDK: OAuth client credentials, a bearer token, and a custom header.
+  ts-sdk-multi:
+    generators:
+      - name: fernapi/fern-typescript-sdk
+        version: 3.88.3
+        api:
+          auth:
+            any:
+              - OAuthClientCredentials
+              - BearerToken
+              - CustomHeader
+        output:
+          location: local-file-system
+          path: ../sdks/typescript-multi

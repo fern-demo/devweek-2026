@@ -11,6 +11,8 @@ servers:
 security:
   - OAuth2:
       - read:users
+  - BearerToken: []
+  - CustomHeader: []
 paths:
   /oauth/token:
     post:
@@ -68,6 +70,13 @@ paths:
                 $ref: "#/components/schemas/User"
 components:
   securitySchemes:
+    BearerToken:
+      type: http
+      scheme: bearer
+    CustomHeader:
+      type: apiKey
+      in: header
+      name: X-Api-Session
     OAuth2:
       type: oauth2
       flows:

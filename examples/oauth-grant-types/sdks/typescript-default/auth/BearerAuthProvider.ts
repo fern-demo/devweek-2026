@@ -35,7 +35,7 @@ export class BearerAuthProvider implements core.AuthProvider {
 }
 
 export namespace BearerAuthProvider {
-    export const AUTH_SCHEME = "OAuth2" as const;
+    export const AUTH_SCHEME = "BearerToken" as const;
     export const AUTH_CONFIG_ERROR_MESSAGE: string =
         `Please provide '${TOKEN_PARAM}' when initializing the client` as const;
     export type Options = AuthOptions;

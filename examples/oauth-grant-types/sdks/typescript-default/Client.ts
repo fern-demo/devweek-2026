@@ -17,7 +17,7 @@ export class FernDemoApiClient {
     protected _auth: AuthClient | undefined;
     protected _users: UsersClient | undefined;
 
-    constructor(options: FernDemoApiClient.Options = {}) {
+    constructor(options: FernDemoApiClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
